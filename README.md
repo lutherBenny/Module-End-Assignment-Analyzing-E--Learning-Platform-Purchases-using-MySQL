@@ -68,18 +68,6 @@ The database contains three related tables:
 - Review the Digital Marketing course and consider targeted promotions.
 - Introduce course bundles to encourage learners to explore multiple categories.
 
-## Project Files
-
-```text
-E-Learning-Platform-Purchases-Resubmission/
-│
-├── E-Learning-Platform-Purchases-Resubmission.sql
-│
-├── Updated_MySQL_Module_End_Summary_Report.pdf
-│
-└── README.md
-```
-
 ## Tools Used
 
 - MySQL
