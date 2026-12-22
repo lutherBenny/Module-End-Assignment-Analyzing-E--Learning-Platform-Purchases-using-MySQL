@@ -1,83 +1,93 @@
-# MySQL Module-End Assignment – E-Learning Platform Purchase Analysis
+# MySQL Module-End Assignment 3 – E-Learning Platform Purchases
 
 ## Project Overview
 
-This project analyzes an E-Learning Platform database using MySQL. The objective is to explore learner purchases, course popularity, category-wise revenue, and purchasing patterns using SQL queries.
+This project analyzes an E-Learning Platform database using MySQL. It explores learner spending, course popularity, category-wise revenue, purchase patterns, and course performance through SQL queries.
 
-The project uses relational database concepts, SQL joins, aggregate functions, filtering, and analytical queries to generate meaningful business insights.
+The project demonstrates practical SQL skills, including database creation, table relationships, joins, aggregate functions, subqueries, Common Table Expressions (CTEs), CASE statements, NULL handling, and views.
 
-## Database Overview
+## Database Structure
 
-Database Name: `elearning_db`
+The database name is `elearning_db`.
 
-The database contains three related tables:
-
-| Table Name | Description | Records |
+| Table | Description | Records |
 |---|---|---:|
-| Learners | Stores learner details and country | 5 |
-| Courses | Stores course names, categories, and prices | 5 |
-| Purchases | Stores learner purchase details | 8 |
+| learners | Learner details and country | 5 |
+| courses | Course names, categories, and prices | 5 |
+| purchases | Purchase quantities and dates | 8 |
 
-## SQL Concepts Applied
+### Table Relationships
 
-- Database and table creation
-- Primary Keys and Foreign Keys
-- INSERT INTO and SELECT
+- `learners.learner_id` → `purchases.learner_id`
+- `courses.course_id` → `purchases.course_id`
+
+## Assignment Tasks Completed
+
+### 1. Database Setup
+- Created the `elearning_db` database.
+- Created Learners, Courses, and Purchases tables.
+- Established primary key and foreign key relationships.
+- Inserted sample records into all three tables.
+
+### 2. Joins and Data Exploration
 - INNER JOIN
 - LEFT JOIN
 - RIGHT JOIN
-- Aggregate Functions: `SUM()`, `COUNT()`
-- `COUNT(DISTINCT)`
-- `GROUP BY` and `HAVING`
-- `ORDER BY` and `LIMIT`
-- `COALESCE()` and `FORMAT()`
-- NULL value filtering using `IS NULL`
+- Combined learner, course, and purchase details.
 
-## Assignment Queries
+### 3. Analytical Queries (Q1–Q5)
+- Calculated total spending by each learner.
+- Identified the top three courses by quantity sold.
+- Calculated category-wise revenue and unique learners.
+- Identified learners purchasing from multiple categories.
+- Found courses that had never been purchased.
 
-### JOIN Operations
+### 4. Advanced SQL Queries (Q6–Q12)
+- Identified learners spending above the average.
+- Found courses priced higher than beginner courses using `ANY`.
+- Compared learner spending with the average spending in their country.
+- Used a Common Table Expression (CTE) to identify learners spending above a specified amount.
+- Classified learners into spending categories using a `CASE` statement.
+- Handled NULL values using `COALESCE()`.
+- Created and queried the `category_performance_view` SQL view.
 
-1. **INNER JOIN:** Combines learner, purchase, and course details.
-2. **LEFT JOIN:** Displays all courses, including courses without purchases.
-3. **RIGHT JOIN:** Displays purchase and learner details.
+## Key Findings
 
-### Analytical Queries
+- **Highest-spending learner:** John Smith – 18,996.00
+- **Second-highest spending:** Arun Kumar – 15,997.00
+- **Most popular course:** Python Programming – 6 units sold
+- **Highest-revenue category:** Programming – 37,992.00
+- **Second-highest-revenue category:** Data Science – 20,996.00
+- **Unpurchased course:** Digital Marketing
+- **Total recorded purchase revenue:** 58,988.00
 
-| Query | Analysis |
-|---|---|
-| Q1 | Calculate total spending by each learner |
-| Q2 | Identify the top 3 courses by total quantity sold |
-| Q3 | Calculate category-wise revenue and unique learners |
-| Q4 | Identify learners purchasing from multiple categories |
-| Q5 | Find courses that have never been purchased |
+## SQL Concepts and Functions Used
 
-## Key Insights
-
-- **Highest Spending Learner:** John Smith – 18,996.00
-- **Second Highest Spending Learner:** Arun Kumar – 15,997.00
-- **Most Purchased Course:** Python Programming – 6 units sold
-- **Highest Revenue Category:** Programming – 37,992.00
-- **Second Highest Revenue Category:** Data Science – 20,996.00
-- **Cross-Category Purchases:** Arun Kumar and Priya Sharma purchased courses from two different categories.
-- **Unpurchased Course:** Digital Marketing.
-
-## Recommendations
-
-- Prioritize marketing for Programming courses.
-- Continue promoting Python Programming based on its purchase quantity.
-- Review the Digital Marketing course and consider targeted promotions.
-- Introduce course bundles to encourage learners to explore multiple categories.
+- CREATE DATABASE and CREATE TABLE
+- INSERT INTO and SELECT
+- PRIMARY KEY and FOREIGN KEY
+- DESCRIBE
+- INNER JOIN, LEFT JOIN, RIGHT JOIN
+- SUM(), AVG(), COUNT(), COUNT(DISTINCT)
+- GROUP BY and HAVING
+- ORDER BY and LIMIT
+- Subqueries and ANY
+- Common Table Expression (CTE)
+- CASE statement
+- COALESCE()
+- CREATE OR REPLACE VIEW
+- IS NULL
 
 ## Tools Used
 
 - MySQL
 - MySQL Workbench
-- GitHub
+- SQL
 
-## Learning Outcomes
+## Conclusion
 
-- Practiced relational database design.
-- Gained experience with SQL JOIN operations.
-- Applied aggregate functions and analytical queries.
-- Analyzed learner spending and course performance.
-- Converted database results into meaningful business insights.
+This project demonstrates how MySQL can be used to analyze relational data and generate meaningful business insights. The analysis helps understand learner spending behaviour, course demand, and category-wise performance. These insights can support better course promotion and business decisions.
+
+**Project:** E-Learning Platform Purchases  
+**Assignment:** MySQL Module-End Assignment 3  
+**Database:** `elearning_db`
